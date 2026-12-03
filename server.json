@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.realreturnengine/real-return-engine",
-  "title": "Real Return Engine: 7-Year Cross-Asset Expected Returns",
-  "description": "7-year expected real and nominal returns for Cash, Bonds, and S&P 500 (1928-2026 backtest).",
-  "version": "1.0.0",
-  "websiteUrl": "https://realreturnengine.com",
+  "title": "Real Return Engine: Core-8 Expected Returns, 100-Yr Backtests & Retirement SWR",
+  "description": "2026 7-year expected real returns across Core-8 macro assets, 100-year (1928-2026) backtests, 13 strategy audits, and custom 3,000-path retirement SWR stress tests via 7 MCP tools.",
+  "version": "3.0.6",
+  "websiteUrl": "https://www.realreturnengine.com",
   "repository": {
     "url": "https://github.com/realreturnengine/realreturnengine-mcp-plugin",
     "source": "github"

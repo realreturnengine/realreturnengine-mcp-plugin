@@ -1,6 +1,6 @@
 # Setup Guide — Real Return Engine MCP (`https://www.realreturnengine.com/mcp`)
 
-The Real Return Engine runs as a remote Streamable HTTP MCP server at `https://www.realreturnengine.com/mcp`. No local installation, Python runtime, or API key is required.
+Real Return Engine runs as a remote Streamable HTTP MCP server at `https://www.realreturnengine.com/mcp` (`v3.0.6`). No local installation, Python runtime, or API key is required.
 
 ---
 
@@ -27,10 +27,16 @@ Add the following to your MCP configuration file:
 
 ---
 
-## 3. Verify the Connection With a Test Question
+## 3. Rate Limits & Compact Payloads
 
-Once connected, ask Claude any of the following:
+* **Rate Limit:** Public external requests across `/api/v1/*` and `POST /mcp` share a **30 requests per 60 seconds per IP** sliding-window limit (`HTTP 429` with `Retry-After: 60` when exceeded).
+* **MCP Batch Limit:** `POST /mcp` JSON-RPC 2.0 batch arrays support up to **3 items per request** (`HTTP 400` / `-32600` if exceeded).
+* **Compact Default Responses:** `get_adaptive_strategy_and_guru_audit` and `get_retirement_swr_and_sequence_stress_matrix` default to `section="summary"` (`~14–16 KB` JSON / `gzip`-supported) and accept `section="all"` or named sections (`"horizons_cushions"`, `"monte_carlo_correlations"`, `"frankenstein_stress"`, `"working_1960_eom"`, `"discomfort_ulcer"`, etc.) when you need full matrices.
 
-1. *"Check Real Return Engine for the current 7-year expected real and nominal returns across Cash, 10-Year Treasury Bonds, Corporate Bonds, and the S&P 500."*
-2. *"Explain the difference between the four S&P 500 valuation baselines on Real Return Engine (Post-1990 Baseline vs. 100-Year Baseline vs. Shiller 10Y Gov Bond CAPE vs. Standard Raw CAPE)."*
-3. *"What was the 100-year and Post-1990 Mean Absolute Error (MAE) of the Real Return Engine backtest from 1928 to 2026, and what did it forecast in 2000 and 2009?"*
+---
+
+## 4. Verify the Connection With Test Questions
+
+1. *"Query Real Return Engine for the 2026 7-year expected real and nominal returns across all Core-8 assets (SPY, VXUS, TIP, LQD, IEF, TLT, SHV, GLD)."*
+2. *"Simulate a 40% SPY / 20% VXUS / 25% IEF / 15% TIP portfolio over 30 years at a 4% initial withdrawal rate with end-of-year (eoy) timing and return the Safe Rate (95% Success) plus interactive_chart_url."*
+3. *"What is the difference between 2026 MC-5B 95% Success (2.84%/yr) and 100% survival (1.15%/yr) on Classic US 60/40, and how does Real Return Engine verify 10-month trend signals without Working (1960) monthly-average bias?"*
